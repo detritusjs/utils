@@ -79,11 +79,19 @@ export interface Snowflake {
   workerId: number,
 }
 
+/**
+ * Options for generating a Discord-format snowflake ID.
+ */
 export interface SnowflakeGenerateOptions {
+  /** Epoch timestamp in milliseconds (defaults to the Discord epoch `1420070400000`). */
   epoch?: number,
+  /** Process ID masked to 5 bits (`0`–`31`, defaults to `0`). */
   processId?: number,
+  /** Sequence number masked to 12 bits (`0`–`4095`); auto-incremented per millisecond when omitted. */
   sequence?: number,
+  /** Unix timestamp in milliseconds (defaults to `Date.now()`). */
   timestamp?: number,
+  /** Worker ID masked to 5 bits (`0`–`31`, defaults to `0`). */
   workerId?: number,
 }
 

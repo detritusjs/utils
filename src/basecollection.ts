@@ -128,9 +128,15 @@ export class BaseCollectionMixin<K, V> {
 }
 
 
+/**
+ * Options for configuring a {@link BaseCollection}.
+ */
 export interface BaseCollectionOptions {
+  /** Entry lifetime in milliseconds (`0` disables expiration). */
   expire?: number,
+  /** Sweep interval in milliseconds (defaults to `5000`, capped to `expire`). */
   intervalTime?: number,
+  /** Maximum number of entries before least-recently-used eviction (defaults to `Infinity`). */
   limit?: number,
   /**
    * Don't let the expiry interval keep the process alive

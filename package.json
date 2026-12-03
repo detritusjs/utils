@@ -1,15 +1,43 @@
 {
   "name": "detritus-utils",
-  "version": "0.5.0-beta.7",
-  "description": "Detritus Utils",
+  "version": "1.0.0-rc.1",
+  "description": "Collections, event emitters, snowflakes, and timers for Detritus",
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./lib/index.d.mts",
+        "default": "./lib/index.mjs"
+      },
+      "require": {
+        "types": "./lib/index.d.ts",
+        "default": "./lib/index.js"
+      }
+    },
+    "./lib": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./lib/*.js": {
+      "types": "./lib/*.d.ts",
+      "default": "./lib/*.js"
+    },
+    "./lib/*": {
+      "types": "./lib/*.d.ts",
+      "default": "./lib/*.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
     "lib/**/*"
   ],
   "scripts": {
-    "build": "tsc",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc && node scripts/build-esm.mjs",
+    "test": "npm run build && node --test",
     "prepare": "npm run build"
   },
   "repository": {
@@ -28,7 +56,7 @@
   "bugs": {
     "url": "https://github.com/detritusjs/utils/issues"
   },
-  "homepage": "https://github.com/detritusjs/utils#readme",
+  "homepage": "https://detritusjs.com/utils/",
   "devDependencies": {
     "@types/node": "^26.6.6",
     "typescript": "^7.0.2"
